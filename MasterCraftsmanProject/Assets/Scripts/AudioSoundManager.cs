@@ -80,7 +80,7 @@ namespace MasterCraftsman
             {
                 return null;
             }
-            float duration = audioClip.length;
+            float duration = audioClip.length + 0.5f;
 
             if (target == null)
             {
