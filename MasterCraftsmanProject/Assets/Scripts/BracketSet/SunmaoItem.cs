@@ -4,22 +4,12 @@ using DG.Tweening;
 using MasterCraftsman;
 using UnityEngine;
 
-public enum ConnectDirection
-{
-    XRight,
-    XLeft,
-    YUp,
-    YDown,
-    ZForward,
-    ZBack,
-}
-
 [System.Serializable]
 public class SunmaoConnect
 {
     public SunmaoItem item; //要连接的榫卯
-    public Transform point; //连接点
-    public ConnectDirection direction; //连接插入方向
+    public Transform point; //item最终连接的点
+    public Transform startCntPoint; //item开始连接的点
 }
 
 public class SunmaoItem : MonoBehaviour
@@ -41,7 +31,6 @@ public class SunmaoItem : MonoBehaviour
         startRot = transform.eulerAngles;
     }
     
-
     void OnMouseDown()
     {
         zCoord = Camera.main.WorldToScreenPoint(gameObject.transform.position).z;
@@ -98,8 +87,7 @@ public class SunmaoItem : MonoBehaviour
 
     public void ConnectItem(SunmaoConnect target)
     {
-        var dir = GetConnectDir(target);
-        transform.position = target.point.position + dir.Item2 * 0.3f;
+        transform.position = target.startCntPoint.position;
         AudioSoundManager.Instance.Play("wood1", false, gameObject);
         transform.DOMove(target.point.position, 0.5f)
            .OnComplete(() =>
@@ -108,26 +96,57 @@ public class SunmaoItem : MonoBehaviour
            });
     }
 
-    //(插入方向，在插入之前设置的位置)
-    public (Vector3, Vector3) GetConnectDir(SunmaoConnect connect)
+    private void OnDrawGizmos()
     {
-        switch (connect.direction)
+        if (connects == null || connects.Length == 0)
+            return;
+
+        BracketSetDemo demo = BracketSetDemo.Instance;
+        if (demo == null)
+            return;
+
+        Color connectionLineColor = demo.connectionLineColor;
+        Color directionArrowColor = demo.directionArrowColor;
+        float arrowWingLen = demo.arrowWingLen;
+        bool showLabels = demo.showLabels;
+
+        for (int i = 0; i < connects.Length; i++)
         {
-            case ConnectDirection.XRight:
-                return (Vector3.right, Vector3.left);
-            case ConnectDirection.XLeft:
-                return (Vector3.left, Vector3.right);
-            case ConnectDirection.YUp:
-                return (Vector3.up, Vector3.down);
-            case ConnectDirection.YDown:
-                return (Vector3.down, Vector3.up);
-            case ConnectDirection.ZForward:
-                return (Vector3.forward, Vector3.back);
-            case ConnectDirection.ZBack:
-                return (Vector3.back, Vector3.forward);
-            default:
-                break;
+            if (connects[i].point == null || connects[i].startCntPoint == null)
+                continue;
+
+            Gizmos.color = directionArrowColor;
+            Gizmos.DrawSphere(connects[i].startCntPoint.position, 0.05f);
+            Gizmos.color = connectionLineColor;
+            Gizmos.DrawSphere(connects[i].point.position, 0.05f);
+
+            if (connects[i].item != null)
+            {
+                Gizmos.DrawLine(connects[i].startCntPoint.position, connects[i].item.transform.position);
+
+                // 在连接点处绘制方向箭头
+                Gizmos.color = directionArrowColor;
+                Vector3 arrowDir = connects[i].point.position - connects[i].startCntPoint.position;
+                Vector3 arrowPos = connects[i].startCntPoint.position;
+
+                float arrowLen = 0.3f;
+                Gizmos.DrawRay(arrowPos, arrowDir * arrowLen);
+
+                Vector3 right = Vector3.Cross(arrowDir, Vector3.up).normalized;
+                if (right.magnitude < 0.001f)
+                    right = Vector3.Cross(arrowDir, Vector3.right).normalized;
+                
+                Vector3 arrowTip = arrowPos + arrowDir * arrowLen;
+                Gizmos.DrawRay(arrowTip, -arrowDir * arrowWingLen + right * arrowWingLen);
+                Gizmos.DrawRay(arrowTip, -arrowDir * arrowWingLen - right * arrowWingLen);
+
+                if (showLabels)
+                {
+#if UNITY_EDITOR
+                    UnityEditor.Handles.Label(arrowPos + Vector3.up * 0.1f, connects[i].startCntPoint.name);
+#endif
+                }
+            }
         }
-        return (Vector3.zero, Vector3.zero);
     }
 }
