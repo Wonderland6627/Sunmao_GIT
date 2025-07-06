@@ -14,7 +14,7 @@ public class SunmaoConnect
 
 public class SunmaoItem : MonoBehaviour
 {
-    public SunmaoConnect[] connects;
+    public List<SunmaoConnect> connects;
     
     [SerializeField]
     private Vector3 offset;
@@ -60,7 +60,7 @@ public class SunmaoItem : MonoBehaviour
     public bool CheckConnectItem(SunmaoItem item, out SunmaoConnect connect)
     {
         connect = null;
-        for (int i = 0; i < connects.Length; i++)
+        for (int i = 0; i < connects.Count; i++)
         {
             float distance = Vector3.Distance(item.transform.position, connects[i].point.position);
             if (connects[i].item == item && distance < 0.3f)
@@ -98,7 +98,7 @@ public class SunmaoItem : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        if (connects == null || connects.Length == 0)
+        if (connects == null || connects.Count == 0)
             return;
 
         BracketSetDemo demo = BracketSetDemo.Instance;
@@ -110,7 +110,7 @@ public class SunmaoItem : MonoBehaviour
         float arrowWingLen = demo.arrowWingLen;
         bool showLabels = demo.showLabels;
 
-        for (int i = 0; i < connects.Length; i++)
+        for (int i = 0; i < connects.Count; i++)
         {
             if (connects[i].point == null || connects[i].startCntPoint == null)
                 continue;

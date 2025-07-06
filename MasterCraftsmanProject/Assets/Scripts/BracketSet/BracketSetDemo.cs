@@ -60,6 +60,10 @@ public class BracketSetDemo : MonoBehaviour
     public Color directionArrowColor = Color.red;
     public float arrowWingLen = 0.1f;
     public bool showLabels = true;
+
+    [Header("榫卯设置")]
+    public SunmaoItem root;
+    public SunmaoItem piece;
     
     public void CheckBracketSet(SunmaoItem dragItem)
     {
@@ -80,5 +84,41 @@ public class BracketSetDemo : MonoBehaviour
             return;
         }
         dragItem.ConnectItem(targetConnect);
+    }
+
+    [ContextMenu("设置榫卯连接信息")]
+    public void SetItemsConnectsInfo()
+    {
+        if (root == null || piece == null) return;
+
+        GameObject rootConnectPoint = new GameObject("ConnectPoint");
+        GameObject rootStartConnectPoint = new GameObject($"StartConnectPoint_{piece.name}");
+        rootConnectPoint.transform.parent = root.transform;
+        rootStartConnectPoint.transform.parent = root.transform;
+        SunmaoConnect rootConnect = new SunmaoConnect
+        {
+            item = piece,
+            point = rootConnectPoint.transform,
+            startCntPoint = rootStartConnectPoint.transform
+        };
+        List<SunmaoConnect> rootConnects = root.connects ?? new();
+        rootConnects.Add(rootConnect);
+        root.connects = rootConnects;
+
+        GameObject pieceConnectPoint = new GameObject("ConnectPoint");
+        GameObject pieceStartConnectPoint = new GameObject($"StartConnectPoint_{root.name}");
+        pieceConnectPoint.transform.parent = piece.transform;
+        pieceStartConnectPoint.transform.parent = piece.transform;
+        SunmaoConnect pieceConnect = new SunmaoConnect
+        {
+            item = root,
+            point = pieceConnectPoint.transform,
+            startCntPoint = pieceStartConnectPoint.transform
+        };
+        List<SunmaoConnect> pieceConnects = piece.connects ?? new();
+        pieceConnects.Add(pieceConnect);
+        piece.connects = pieceConnects;
+
+        Debug.Log($"{root.name} 和 {piece.name} 榫卯连接配置初始化完成，请手动设置其StartConnectPoint基础位置");
     }
 }
