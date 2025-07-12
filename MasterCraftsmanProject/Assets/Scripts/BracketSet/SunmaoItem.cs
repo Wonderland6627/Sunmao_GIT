@@ -12,6 +12,7 @@ public class SunmaoConnect
     public Transform startCntPoint; //item开始连接的点
 }
 
+[RequireComponent(typeof(BoxCollider))]
 public class SunmaoItem : MonoBehaviour
 {
     public List<SunmaoConnect> connects;
