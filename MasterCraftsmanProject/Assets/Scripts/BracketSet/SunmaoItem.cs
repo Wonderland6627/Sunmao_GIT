@@ -41,7 +41,6 @@ public class SunmaoItem : MonoBehaviour
     void OnMouseDrag()
     {
         Vector3 pos = GetMouseWorldPos() + offset;
-        pos.z = 0;
         transform.position = pos;
     }
 
@@ -55,7 +54,9 @@ public class SunmaoItem : MonoBehaviour
     {
         Vector3 mousePoint = Input.mousePosition;
         mousePoint.z = zCoord;
-        return Camera.main.ScreenToWorldPoint(mousePoint);
+        Vector3 worldPos = Camera.main.ScreenToWorldPoint(mousePoint);
+        
+        return worldPos;
     }
 
     public bool CheckConnectItem(SunmaoItem item, out SunmaoConnect connect)
