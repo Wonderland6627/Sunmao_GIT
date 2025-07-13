@@ -104,24 +104,24 @@ public class BracketSetDemo : MonoBehaviour
         child.localScale = Vector3.one;
     }
 
-    [ContextMenu("清理榫卯连接信息")]
-    public void ClearItemsConnectsInfo()
-    {
-        if (items == null || items.Count < 2) return;
-        foreach (SunmaoItem item in items)
-        {
-            if (item.connects != null)
-            {
-                item.connects.Clear();
-                for (int i = 0; i < item.transform.childCount; i++)
-                {
-                    DestroyImmediate(item.transform.GetChild(i).gameObject);
-                }
-            }
-        }
-        items.Clear();
-        Debug.Log("榫卯连接信息清理完成");
-    }
+    // [ContextMenu("清理榫卯连接信息")]
+    // public void ClearItemsConnectsInfo()
+    // {
+    //     if (items == null || items.Count < 2) return;
+    //     foreach (SunmaoItem item in items)
+    //     {
+    //         if (item.connects != null)
+    //         {
+    //             item.connects.Clear();
+    //             for (int i = 0; i < item.transform.childCount; i++)
+    //             {
+    //                 DestroyImmediate(item.transform.GetChild(i).gameObject);
+    //             }
+    //         }
+    //     }
+    //     items.Clear();
+    //     Debug.Log("榫卯连接信息清理完成");
+    // }
 
     [ContextMenu("设置榫卯连接信息")]
     public void SetItemsConnectsInfo()
@@ -134,8 +134,9 @@ public class BracketSetDemo : MonoBehaviour
         GameObject rootConnectPoint = new GameObject($"ConnectPoint_{piece.name}");
         GameObject rootStartConnectPoint = new GameObject($"StartConnectPoint_{piece.name}");
         rootConnectPoint.transform.position = piece.transform.position;
+        rootStartConnectPoint.transform.position = piece.transform.position;
         SetParent(rootConnectPoint.transform, root.transform, false);
-        SetParent(rootStartConnectPoint.transform, root.transform);
+        SetParent(rootStartConnectPoint.transform, root.transform, false);
         SunmaoConnect rootConnect = new SunmaoConnect
         {
             item = piece,
@@ -149,8 +150,9 @@ public class BracketSetDemo : MonoBehaviour
         GameObject pieceConnectPoint = new GameObject($"ConnectPoint_{root.name}");
         GameObject pieceStartConnectPoint = new GameObject($"StartConnectPoint_{root.name}");
         pieceConnectPoint.transform.position = root.transform.position;
+        pieceStartConnectPoint.transform.position = root.transform.position;
         SetParent(pieceConnectPoint.transform, piece.transform, false);
-        SetParent(pieceStartConnectPoint.transform, piece.transform);
+        SetParent(pieceStartConnectPoint.transform, piece.transform, false);
         SunmaoConnect pieceConnect = new SunmaoConnect
         {
             item = root,
@@ -161,6 +163,7 @@ public class BracketSetDemo : MonoBehaviour
         pieceConnects.Add(pieceConnect);
         piece.connects = pieceConnects;
 
+        items.Clear();
         Debug.Log($"{root.name} 和 {piece.name} 榫卯连接配置初始化完成，请手动设置其StartConnectPoint基础位置");
     }
 }
