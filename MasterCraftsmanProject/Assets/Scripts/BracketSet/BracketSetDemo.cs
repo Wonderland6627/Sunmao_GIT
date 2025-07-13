@@ -1,6 +1,8 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using DG.Tweening;
+using UnityEngine.UI;
 
 public class BracketSetDemo : MonoBehaviour
 {
@@ -55,7 +57,20 @@ public class BracketSetDemo : MonoBehaviour
         }
     }
 
+    void Start()
+    {
+        for (int i = 0; i < viewDirBtns.Count; i++)
+        {
+            int index = i;
+            viewDirBtns[i].onClick.AddListener(() =>
+            {
+                SetCameraRootDirection(index * 90);
+            });
+        }
+    }
+
     public Transform cameraRoot;
+    public List<Button> viewDirBtns;
 
     [Header("可视化设置")]
     public Color connectionLineColor = Color.green;
@@ -91,6 +106,13 @@ public class BracketSetDemo : MonoBehaviour
     {
         if (cameraRoot == null) return;
         cameraRoot.localEulerAngles = new Vector3(0, -angle, 0);
+    }
+
+    public void SetCameraRootDirection(float yRotation)
+    {
+        if (cameraRoot == null) return;
+        
+        cameraRoot.DORotate(new Vector3(0, yRotation, 0), 0.5f).SetEase(Ease.OutQuad);
     }
 
     public void SetParent(Transform child, Transform parent, bool resetPos = true)
