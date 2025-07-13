@@ -4,6 +4,13 @@ using UnityEngine;
 using DG.Tweening;
 using UnityEngine.UI;
 
+[System.Serializable]
+public class SceneConfig
+{
+    public string sceneName;
+    public Button btn;
+}
+
 public class BracketSetDemo : MonoBehaviour
 {
     // 单例实例
@@ -67,10 +74,20 @@ public class BracketSetDemo : MonoBehaviour
                 SetCameraRootDirection(index * 90);
             });
         }
+
+        foreach (SceneConfig sceneConfig in sceneConfigs)
+        {
+            SceneConfig config = sceneConfig;
+            config.btn.onClick.AddListener(() =>
+            {
+                UnityEngine.SceneManagement.SceneManager.LoadScene(config.sceneName);
+            });
+        }
     }
 
     public Transform cameraRoot;
     public List<Button> viewDirBtns;
+    public List<SceneConfig> sceneConfigs;
 
     [Header("可视化设置")]
     public Color connectionLineColor = Color.green;

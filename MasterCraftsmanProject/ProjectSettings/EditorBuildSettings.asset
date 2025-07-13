@@ -8,4 +8,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/BracketSetTest.unity
     guid: e33ce7a1bd8653b4bad87165e40a2c40
+  - enabled: 1
+    path: Assets/Scenes/BracketSetTable.unity
+    guid: 1b94b33791ef949408a42bfb62f99f00
+  - enabled: 1
+    path: Assets/Scenes/BracketSetChair.unity
+    guid: 50de171b0d5944c47a0783b6de342042
   m_configObjects: {}
