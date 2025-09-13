@@ -38,3 +38,8 @@
 /MasterCraftsmanProject/*.mdb
 /MasterCraftsmanProject/*.opendb
 /MasterCraftsmanProject/*.VC.db
+
+# Built
+*.rar
+/MasterCraftsmanProject/Built/
+/MasterCraftsmanProject/WebGLBuilt/
