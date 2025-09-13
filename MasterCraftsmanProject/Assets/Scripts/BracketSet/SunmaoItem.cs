@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using MasterCraftsman;
 using UnityEngine;
+using HighlightingSystem;
 
 [System.Serializable]
 public class SunmaoConnect
@@ -26,16 +27,32 @@ public class SunmaoItem : MonoBehaviour
     [SerializeField]
     private Vector3 startRot;
 
+    public Highlighter highlighter;
+
     void Start()
     {
         startPos = transform.position;
         startRot = transform.eulerAngles;
+
+        highlighter = GetComponent<Highlighter>();
+        if (highlighter == null)
+        {
+            highlighter = gameObject.AddComponent<Highlighter>();
+        }
     }
     
     void OnMouseDown()
     {
         zCoord = Camera.main.WorldToScreenPoint(gameObject.transform.position).z;
         offset = gameObject.transform.position - GetMouseWorldPos();
+        
+        // 高亮当前拖拽的item（使用拖拽item的颜色）
+        BracketSetDemo demo = BracketSetDemo.Instance;
+        Color draggedColor = demo != null ? demo.draggedItemHighlightColor : Color.yellow;
+        HighlightItem(draggedColor);
+        
+        // 高亮所有可连接的item
+        HighlightConnectableItems();
     }
 
     void OnMouseDrag()
@@ -46,6 +63,12 @@ public class SunmaoItem : MonoBehaviour
 
     void OnMouseUp()
     {
+        // 关闭当前拖拽item的高亮
+        UnhighlightItem();
+        
+        // 关闭所有可连接item的高亮
+        UnhighlightConnectableItems();
+        
         BracketSetDemo.Instance.CheckBracketSet(this);
         Debug.Log("OnMouseUp" + name);
     }
@@ -96,6 +119,59 @@ public class SunmaoItem : MonoBehaviour
            {
             //    AudioSoundManager.Instance.Play("wood1", false, gameObject);
            });
+    }
+    
+    /// <summary>
+    /// 高亮当前item（指定颜色）
+    /// </summary>
+    public void HighlightItem(Color color)
+    {
+        if (highlighter != null)
+        {
+            highlighter.ConstantOn(color);
+        }
+    }
+
+    /// <summary>
+    /// 关闭当前item的高亮
+    /// </summary>
+    public void UnhighlightItem()
+    {
+        if (highlighter != null)
+        {
+            highlighter.ConstantOff();
+        }
+    }
+
+    /// <summary>
+    /// 高亮所有可连接的item
+    /// </summary>
+    public void HighlightConnectableItems()
+    {
+        BracketSetDemo demo = BracketSetDemo.Instance;
+        Color highlightColor = demo != null ? demo.connectableItemHighlightColor : Color.cyan;
+        
+        for (int i = 0; i < connects.Count; i++)
+        {
+            if (connects[i].item != null)
+            {
+                connects[i].item.HighlightItem(highlightColor);
+            }
+        }
+    }
+
+    /// <summary>
+    /// 关闭所有可连接item的高亮
+    /// </summary>
+    public void UnhighlightConnectableItems()
+    {
+        for (int i = 0; i < connects.Count; i++)
+        {
+            if (connects[i].item != null)
+            {
+                connects[i].item.UnhighlightItem();
+            }
+        }
     }
 
     private void OnDrawGizmos()
