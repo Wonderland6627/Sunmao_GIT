@@ -9,6 +9,7 @@ public class SceneConfig
 {
     public string sceneName;
     public Button btn;
+    public Image btnImage; // 按钮下的图片组件
 }
 
 public class BracketSetDemo : MonoBehaviour
@@ -66,23 +67,50 @@ public class BracketSetDemo : MonoBehaviour
 
     void Start()
     {
+        HideAllViewDirButtonImages();
         for (int i = 0; i < viewDirBtns.Count; i++)
         {
             int index = i;
             viewDirBtns[i].onClick.AddListener(() =>
             {
+                // 先隐藏所有viewDirBtns下的图片
+                HideAllViewDirButtonImages();
+                
+                // 播放当前按钮图片的fill amount动画
+                Transform imgArrow = viewDirBtns[index].transform.Find("ImgArrow");
+                if (imgArrow != null)
+                {
+                    Image btnImage = imgArrow.GetComponent<Image>();
+                    Debug.Log("viewDirBtns[index]: " + viewDirBtns[index]);
+                    Debug.Log("btnImage: " + btnImage);
+                    PlayButtonImageFillAnimation(btnImage);
+                }
+                
                 SetCameraRootDirection(index * 90);
             });
+            if (index == 0)
+            {
+                PlayButtonImageFillAnimation(viewDirBtns[index].transform.Find("ImgArrow").GetComponent<Image>());
+            }
         }
 
+        HideAllButtonImages();
         foreach (SceneConfig sceneConfig in sceneConfigs)
         {
             SceneConfig config = sceneConfig;
             config.btn.onClick.AddListener(() =>
             {
+                // 先隐藏所有按钮下的图片
+                HideAllButtonImages();
+                
+                // 播放当前按钮图片的fill amount动画
+                PlayButtonImageFillAnimation(config.btnImage);
+                
+                // 加载场景
                 UnityEngine.SceneManagement.SceneManager.LoadScene(config.sceneName);
             });
         }
+        PlayCurrentSceneButtonAnimation();
     }
 
     public Transform cameraRoot;
@@ -141,6 +169,72 @@ public class BracketSetDemo : MonoBehaviour
         }
         child.localRotation = Quaternion.identity;
         child.localScale = Vector3.one;
+    }
+
+    /// <summary>
+    /// 隐藏所有按钮下的图片
+    /// </summary>
+    private void HideAllButtonImages()
+    {
+        foreach (SceneConfig sceneConfig in sceneConfigs)
+        {
+            if (sceneConfig.btnImage != null)
+            {
+                sceneConfig.btnImage.fillAmount = 0f;
+                sceneConfig.btnImage.gameObject.SetActive(false);
+            }
+        }
+    }
+
+    /// <summary>
+    /// 隐藏所有viewDirBtns下的图片
+    /// </summary>
+    private void HideAllViewDirButtonImages()
+    {
+        foreach (Button btn in viewDirBtns)
+        {
+            Transform imgArrow = btn.transform.Find("ImgArrow");
+            if (imgArrow != null)
+            {
+                Image btnImage = imgArrow.GetComponent<Image>();
+                if (btnImage != null)
+                {
+                    btnImage.fillAmount = 0f;
+                    btnImage.gameObject.SetActive(false);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// 播放按钮图片的fill amount动画
+    /// </summary>
+    /// <param name="targetImage">目标图片组件</param>
+    /// <param name="duration">动画持续时间</param>
+    private void PlayButtonImageFillAnimation(Image targetImage, float duration = 1f)
+    {
+        if (targetImage == null) return;
+        
+        targetImage.gameObject.SetActive(true);
+        targetImage.fillAmount = 0f;
+        targetImage.DOFillAmount(1f, duration).SetEase(Ease.OutQuad);
+    }
+
+    /// <summary>
+    /// 根据当前场景名字播放对应按钮的图片动画
+    /// </summary>
+    private void PlayCurrentSceneButtonAnimation()
+    {
+        string currentSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        
+        foreach (SceneConfig sceneConfig in sceneConfigs)
+        {
+            if (sceneConfig.sceneName == currentSceneName && sceneConfig.btnImage != null)
+            {
+                PlayButtonImageFillAnimation(sceneConfig.btnImage);
+                break;
+            }
+        }
     }
 
     // [ContextMenu("清理榫卯连接信息")]
