@@ -452,6 +452,7 @@ MonoBehaviour:
   zCoord: 0
   startPos: {x: 0, y: 0, z: 0}
   startRot: {x: 0, y: 0, z: 0}
+  highlighter: {fileID: 0}
 --- !u!65 &415390392
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -527,6 +528,31 @@ Transform:
   m_Father: {fileID: 1037237826}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &530120398 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5582657251972024244, guid: 72a071c5b8eb22948ba4b398c4267a27,
+    type: 3}
+  m_PrefabInstance: {fileID: 687253371}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &530120400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530120398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b765e0b5af3bcf4a9deb5895e477da8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  offsetFactor: 0
+  offsetUnits: 0
+  _downsampleFactor: 4
+  _iterations: 2
+  _blurMinSpread: 0.65
+  _blurSpread: 0.25
+  _blurIntensity: 0.3
 --- !u!1 &610377669
 GameObject:
   m_ObjectHideFlags: 0
@@ -634,6 +660,7 @@ MonoBehaviour:
   zCoord: 0
   startPos: {x: 0, y: 0, z: 0}
   startRot: {x: 0, y: 0, z: 0}
+  highlighter: {fileID: 0}
 --- !u!65 &610377674
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -685,6 +712,66 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 865562148204151619, guid: 72a071c5b8eb22948ba4b398c4267a27,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 865562148204151619, guid: 72a071c5b8eb22948ba4b398c4267a27,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 865562148204151619, guid: 72a071c5b8eb22948ba4b398c4267a27,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 865562148204151619, guid: 72a071c5b8eb22948ba4b398c4267a27,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2486518753717382885, guid: 72a071c5b8eb22948ba4b398c4267a27,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2486518753717382885, guid: 72a071c5b8eb22948ba4b398c4267a27,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2486518753717382885, guid: 72a071c5b8eb22948ba4b398c4267a27,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2486518753717382885, guid: 72a071c5b8eb22948ba4b398c4267a27,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3214380040093008939, guid: 72a071c5b8eb22948ba4b398c4267a27,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3214380040093008939, guid: 72a071c5b8eb22948ba4b398c4267a27,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3214380040093008939, guid: 72a071c5b8eb22948ba4b398c4267a27,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3214380040093008939, guid: 72a071c5b8eb22948ba4b398c4267a27,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5582657251972024247, guid: 72a071c5b8eb22948ba4b398c4267a27,
         type: 3}
       propertyPath: m_LocalPosition.y
@@ -694,6 +781,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalPosition.z
       value: -5.801
+      objectReference: {fileID: 0}
+    - target: {fileID: 5582657252178483772, guid: 72a071c5b8eb22948ba4b398c4267a27,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -225
       objectReference: {fileID: 0}
     - target: {fileID: 5582657252259526029, guid: 72a071c5b8eb22948ba4b398c4267a27,
         type: 3}
@@ -1019,6 +1111,7 @@ MonoBehaviour:
   zCoord: 0
   startPos: {x: 0, y: 0, z: 0}
   startRot: {x: 0, y: 0, z: 0}
+  highlighter: {fileID: 0}
 --- !u!65 &778768825
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1144,6 +1237,7 @@ MonoBehaviour:
   zCoord: 0
   startPos: {x: 0, y: 0, z: 0}
   startRot: {x: 0, y: 0, z: 0}
+  highlighter: {fileID: 0}
 --- !u!65 &808405724
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1331,6 +1425,7 @@ MonoBehaviour:
   zCoord: 0
   startPos: {x: 0, y: 0, z: 0}
   startRot: {x: 0, y: 0, z: 0}
+  highlighter: {fileID: 0}
 --- !u!65 &1037237828
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1631,6 +1726,7 @@ MonoBehaviour:
   zCoord: 0
   startPos: {x: 0, y: 0, z: 0}
   startRot: {x: 0, y: 0, z: 0}
+  highlighter: {fileID: 0}
 --- !u!65 &1212820497
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1973,6 +2069,7 @@ MonoBehaviour:
   zCoord: 0
   startPos: {x: 0, y: 0, z: 0}
   startRot: {x: 0, y: 0, z: 0}
+  highlighter: {fileID: 0}
 --- !u!65 &1859256433
 BoxCollider:
   m_ObjectHideFlags: 0
