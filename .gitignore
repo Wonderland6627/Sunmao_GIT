@@ -40,6 +40,7 @@
 /MasterCraftsmanProject/*.VC.db
 
 # Built
+*.zip
 *.rar
 /MasterCraftsmanProject/Built/
 /MasterCraftsmanProject/WebGLBuilt/
