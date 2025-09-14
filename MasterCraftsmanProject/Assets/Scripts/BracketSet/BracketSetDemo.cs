@@ -83,14 +83,14 @@ public class BracketSetDemo : MonoBehaviour
                     Image btnImage = imgArrow.GetComponent<Image>();
                     Debug.Log("viewDirBtns[index]: " + viewDirBtns[index]);
                     Debug.Log("btnImage: " + btnImage);
-                    PlayButtonImageFillAnimation(btnImage);
+                    PlayViewDirButtonImageFillAnimation(btnImage);
                 }
                 
                 SetCameraRootDirection(index * 90);
             });
             if (index == 0)
             {
-                PlayButtonImageFillAnimation(viewDirBtns[index].transform.Find("ImgArrow").GetComponent<Image>());
+                PlayViewDirButtonImageFillAnimation(viewDirBtns[index].transform.Find("ImgArrow").GetComponent<Image>());
             }
         }
 
@@ -125,6 +125,10 @@ public class BracketSetDemo : MonoBehaviour
 
     [Header("榫卯设置")]
     public List<SunmaoItem> items;
+    
+    // DOTween序列管理
+    private Sequence sceneButtonAnimationSequence;
+    private Sequence viewDirButtonAnimationSequence;
     
     public void CheckBracketSet(SunmaoItem dragItem)
     {
@@ -215,9 +219,49 @@ public class BracketSetDemo : MonoBehaviour
     {
         if (targetImage == null) return;
         
+        // 停止之前的动画序列
+        if (sceneButtonAnimationSequence != null && sceneButtonAnimationSequence.IsActive())
+        {
+            sceneButtonAnimationSequence.Kill();
+        }
+        
         targetImage.gameObject.SetActive(true);
         targetImage.fillAmount = 0f;
-        targetImage.DOFillAmount(1f, duration).SetEase(Ease.OutQuad);
+        
+        // 创建新的动画序列
+        sceneButtonAnimationSequence = DOTween.Sequence();
+        sceneButtonAnimationSequence.Append(targetImage.DOFillAmount(1f, duration).SetEase(Ease.OutQuad));
+        sceneButtonAnimationSequence.OnComplete(() => {
+            // 动画完成后的回调
+            Debug.Log("Scene button animation completed");
+        });
+    }
+
+    /// <summary>
+    /// 播放viewDirBtns按钮图片的fill amount动画
+    /// </summary>
+    /// <param name="targetImage">目标图片组件</param>
+    /// <param name="duration">动画持续时间</param>
+    private void PlayViewDirButtonImageFillAnimation(Image targetImage, float duration = 1f)
+    {
+        if (targetImage == null) return;
+        
+        // 停止之前的动画序列
+        if (viewDirButtonAnimationSequence != null && viewDirButtonAnimationSequence.IsActive())
+        {
+            viewDirButtonAnimationSequence.Kill();
+        }
+        
+        targetImage.gameObject.SetActive(true);
+        targetImage.fillAmount = 0f;
+        
+        // 创建新的动画序列
+        viewDirButtonAnimationSequence = DOTween.Sequence();
+        viewDirButtonAnimationSequence.Append(targetImage.DOFillAmount(1f, duration).SetEase(Ease.OutQuad));
+        viewDirButtonAnimationSequence.OnComplete(() => {
+            // 动画完成后的回调
+            Debug.Log("ViewDir button animation completed");
+        });
     }
 
     /// <summary>
@@ -235,6 +279,28 @@ public class BracketSetDemo : MonoBehaviour
                 break;
             }
         }
+    }
+
+    /// <summary>
+    /// 停止所有动画序列
+    /// </summary>
+    public void StopAllAnimations()
+    {
+        if (sceneButtonAnimationSequence != null && sceneButtonAnimationSequence.IsActive())
+        {
+            sceneButtonAnimationSequence.Kill();
+        }
+        
+        if (viewDirButtonAnimationSequence != null && viewDirButtonAnimationSequence.IsActive())
+        {
+            viewDirButtonAnimationSequence.Kill();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        // 清理DOTween序列
+        StopAllAnimations();
     }
 
     // [ContextMenu("清理榫卯连接信息")]
