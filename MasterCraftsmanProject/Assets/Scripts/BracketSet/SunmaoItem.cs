@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using MasterCraftsman;
 using UnityEngine;
+using HighlightPlus;
 
 [System.Serializable]
 public class SunmaoConnect
@@ -26,16 +27,22 @@ public class SunmaoItem : MonoBehaviour
     [SerializeField]
     private Vector3 startRot;
 
+    public HighlightEffect effect;
+
     void Start()
     {
         startPos = transform.position;
         startRot = transform.eulerAngles;
+        effect = GetComponent<HighlightEffect>();
     }
     
     void OnMouseDown()
     {
         zCoord = Camera.main.WorldToScreenPoint(gameObject.transform.position).z;
         offset = gameObject.transform.position - GetMouseWorldPos();
+        
+        // 高亮所有可连接的item
+        HighlightConnectableItems();
     }
 
     void OnMouseDrag()
@@ -46,6 +53,9 @@ public class SunmaoItem : MonoBehaviour
 
     void OnMouseUp()
     {
+        // 关闭所有可连接item的高亮
+        UnhighlightConnectableItems();
+        
         BracketSetDemo.Instance.CheckBracketSet(this);
         Debug.Log("OnMouseUp" + name);
     }
@@ -85,6 +95,56 @@ public class SunmaoItem : MonoBehaviour
                transform.DOMove(startPos, 0.5f);
                transform.DORotate(startRot, 0.5f);
            });
+    }
+
+    /// <summary>
+    /// 高亮当前item
+    /// </summary>
+    public void HighlightItem()
+    {
+        if (effect != null)
+        {
+            effect.highlighted = true;
+        }
+    }
+
+    /// <summary>
+    /// 关闭当前item的高亮
+    /// </summary>
+    public void UnhighlightItem()
+    {
+        if (effect != null)
+        {
+            effect.highlighted = false;
+        }
+    }
+
+    /// <summary>
+    /// 高亮所有可连接的item
+    /// </summary>
+    public void HighlightConnectableItems()
+    {
+        for (int i = 0; i < connects.Count; i++)
+        {
+            if (connects[i].item != null)
+            {
+                connects[i].item.HighlightItem();
+            }
+        }
+    }
+
+    /// <summary>
+    /// 关闭所有可连接item的高亮
+    /// </summary>
+    public void UnhighlightConnectableItems()
+    {
+        for (int i = 0; i < connects.Count; i++)
+        {
+            if (connects[i].item != null)
+            {
+                connects[i].item.UnhighlightItem();
+            }
+        }
     }
 
     public void ConnectItem(SunmaoConnect target)
