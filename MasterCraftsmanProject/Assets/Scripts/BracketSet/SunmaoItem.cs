@@ -15,6 +15,8 @@ public class SunmaoConnect
 [RequireComponent(typeof(BoxCollider))]
 public class SunmaoItem : MonoBehaviour
 {
+    public bool draggable = true;
+
     public List<SunmaoConnect> connects;
     
     [SerializeField]
@@ -45,6 +47,9 @@ public class SunmaoItem : MonoBehaviour
     
     void OnMouseDown()
     {
+        if (!draggable)
+            return;
+
         zCoord = Camera.main.WorldToScreenPoint(gameObject.transform.position).z;
         offset = gameObject.transform.position - GetMouseWorldPos();
         
@@ -59,12 +64,18 @@ public class SunmaoItem : MonoBehaviour
 
     void OnMouseDrag()
     {
+        if (!draggable)
+            return;
+            
         Vector3 pos = GetMouseWorldPos() + offset;
         transform.position = pos;
     }
 
     void OnMouseUp()
     {
+        if (!draggable)
+            return;
+            
         BracketSetDemo.Instance.CheckBracketSet(this);
         Debug.Log("OnMouseUp" + name);
         
