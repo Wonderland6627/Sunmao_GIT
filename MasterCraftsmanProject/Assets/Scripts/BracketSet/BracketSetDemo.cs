@@ -122,6 +122,10 @@ public class BracketSetDemo : MonoBehaviour
     public Color directionArrowColor = Color.red;
     public float arrowWingLen = 0.1f;
     public bool showLabels = true;
+    
+    [Header("高亮颜色设置")]
+    public Color draggingItemHighlightColor = Color.blue;
+    public Color connectableItemHighlightColor = Color.yellow;
 
     [Header("榫卯设置")]
     public List<SunmaoItem> items;
