@@ -43,4 +43,8 @@
 *.zip
 *.rar
 /MasterCraftsmanProject/Built/
-/MasterCraftsmanProject/WebGLBuilt/
+/MasterCraftsmanProject/WebGLBuilt*
+
+# Model Res
+/MasterCraftsmanProject/Assets/ModelRes/New20260203
+/MasterCraftsmanProject/Assets/ModelRes/New20260203.meta
