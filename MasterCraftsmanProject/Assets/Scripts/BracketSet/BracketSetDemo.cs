@@ -87,6 +87,7 @@ public class BracketSetDemo : MonoBehaviour
                 }
                 
                 SetCameraRootDirection(index * 90);
+                SetObjectVisible(index % 2 == 0);
             });
             if (index == 0)
             {
@@ -166,6 +167,15 @@ public class BracketSetDemo : MonoBehaviour
         if (cameraRoot == null) return;
         
         cameraRoot.DORotate(new Vector3(0, yRotation, 0), 0.5f).SetEase(Ease.OutQuad);
+    }
+
+    public void SetObjectVisible(bool visible)
+    {
+        var list = GameObject.FindObjectOfType<VisibleContainer>().GetVisibleObjects();
+        foreach (GameObject obj in list)
+        {
+            obj.SetActive(visible);
+        }
     }
 
     public void SetParent(Transform child, Transform parent, bool resetPos = true)
