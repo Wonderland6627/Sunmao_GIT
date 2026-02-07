@@ -230,6 +230,11 @@ MonoBehaviour:
   - {fileID: 5309255879493167109}
   - {fileID: 5309255879994822210}
   - {fileID: 5309255880057218822}
+  viewDirCameraXPosList:
+  - 0
+  - 2
+  - 0
+  - -2
   sceneConfigs:
   - sceneName: BracketSetTable
     btn: {fileID: 5335870074346983336}

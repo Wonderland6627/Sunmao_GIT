@@ -371,6 +371,37 @@ Transform:
   m_Father: {fileID: 5645496407621535539}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &183513912
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 183513913}
+  m_Layer: 0
+  m_Name: "ConnectPoint_\u67F1\u5B50"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &183513913
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 183513912}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.10384139, y: -0.00010229601, z: -0.44170213}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2039932950081085149}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &193843185
 GameObject:
   m_ObjectHideFlags: 0
@@ -526,6 +557,37 @@ Transform:
   m_Father: {fileID: 2378044312144553387}
   m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &479436109
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 479436110}
+  m_Layer: 0
+  m_Name: ConnectPoint_Box001_012
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479436110
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 479436109}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.06998005, y: -0.00006289671, z: -0.030851435}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2039932950081085149}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &510057401
 GameObject:
   m_ObjectHideFlags: 0
@@ -649,6 +711,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3602414651745315279}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &649407192
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 649407193}
+  m_Layer: 0
+  m_Name: StartConnectPoint_Box001_013
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &649407193
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649407192}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.816, y: 0.001, z: 5.46}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6810919464083260442}
+  m_RootOrder: 14
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &668470817
 GameObject:
@@ -774,6 +867,37 @@ Transform:
   m_Father: {fileID: 2366086079377153005}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &900775891
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 900775892}
+  m_Layer: 0
+  m_Name: "ConnectPoint_\u67F1\u5B50"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &900775892
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900775891}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.042999998, y: 0.00005207062, z: -0.546}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7170077353024436287}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &907338883
 GameObject:
   m_ObjectHideFlags: 0
@@ -867,6 +991,37 @@ Transform:
   m_Father: {fileID: 2928471508064370550}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &974015885
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 974015886}
+  m_Layer: 0
+  m_Name: "StartConnectPoint_\u67F1\u5B50"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &974015886
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 974015885}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.1436, y: -0.00010229601, z: -0.44170213}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2039932950081085149}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &975873026
 GameObject:
   m_ObjectHideFlags: 0
@@ -897,6 +1052,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2378044312144553387}
   m_RootOrder: 7
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &987541591
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 987541592}
+  m_Layer: 0
+  m_Name: StartConnectPoint_Box952_006
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &987541592
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 987541591}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.769, y: 0.001, z: 5.87}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6810919464083260442}
+  m_RootOrder: 12
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1000162662
 GameObject:
@@ -1022,6 +1208,37 @@ Transform:
   m_Father: {fileID: 7037111990334929331}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1071713293
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1071713294}
+  m_Layer: 0
+  m_Name: StartConnectPoint_Box001_012
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1071713294
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1071713293}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.06998005, y: -0.0001, z: -0.0616}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2039932950081085149}
+  m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1112605561
 GameObject:
   m_ObjectHideFlags: 0
@@ -1144,6 +1361,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2632369480434603123}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1209013910
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1209013911}
+  m_Layer: 0
+  m_Name: "StartConnectPoint_\u67F1\u5B50"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1209013911
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1209013910}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.093, y: 0, z: -0.546}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7170077353024436287}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1220403495
@@ -1362,6 +1610,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3602414651745315279}
   m_RootOrder: 7
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1355565742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1355565743}
+  m_Layer: 0
+  m_Name: StartConnectPoint_Box952_006
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1355565743
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355565742}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.09499999, y: -0.00008354485, z: 0.0787}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7170077353024436287}
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1360910578
 GameObject:
@@ -1766,6 +2045,68 @@ Transform:
   m_Father: {fileID: 2366086079377153005}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1731586157
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1731586158}
+  m_Layer: 0
+  m_Name: ConnectPoint_Box001_013
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1731586158
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1731586157}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.42999992, y: 0.000521183, z: 5.46}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6810919464083260442}
+  m_RootOrder: 13
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1745447930
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1745447931}
+  m_Layer: 0
+  m_Name: StartConnectPoint_Box001_013
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1745447931
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1745447930}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.07148502, y: -0.00006289671, z: -0.06}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2039932950081085149}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1756325665
 GameObject:
   m_ObjectHideFlags: 0
@@ -1859,6 +2200,99 @@ Transform:
   m_Father: {fileID: 6810919464083260442}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1906786724
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1906786725}
+  m_Layer: 0
+  m_Name: ConnectPoint_Box952_006
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1906786725
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1906786724}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.09499999, y: -0.00008354485, z: 0.04099996}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7170077353024436287}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1920438787
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1920438788}
+  m_Layer: 0
+  m_Name: ConnectPoint_Box952_006
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1920438788
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1920438787}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.09300001, y: 0.00008355081, z: 0.04099996}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6546093313289357513}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1927434721
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1927434722}
+  m_Layer: 0
+  m_Name: ConnectPoint_Box952_006
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1927434722
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1927434721}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.3799999, y: 0.0013575554, z: 5.87}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6810919464083260442}
+  m_RootOrder: 11
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1929604213
 GameObject:
   m_ObjectHideFlags: 0
@@ -1920,6 +2354,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6810919464083260442}
   m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1987026708
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1987026709}
+  m_Layer: 0
+  m_Name: ConnectPoint_Box001_013
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1987026709
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987026708}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.07148502, y: -0.00006289671, z: -0.030851435}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2039932950081085149}
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1988211820
 GameObject:
@@ -2075,6 +2540,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8247631860612349399}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2065950950
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2065950951}
+  m_Layer: 0
+  m_Name: StartConnectPoint_Box952_006
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2065950951
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2065950950}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.093, y: 0.00008355081, z: 0.0782}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6546093313289357513}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2114960130
 GameObject:
@@ -3155,7 +3651,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -1631443106671864326, guid: 98f2464f768b2874480a12d15a02491e, type: 3}
+  - {fileID: 2100000, guid: c3825a1b879d3a642ad747d89dad4b19, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4211,7 +4707,13 @@ Transform:
   m_LocalPosition: {x: 2.430256, y: 3.85, z: -1.34}
   m_LocalScale: {x: -13.289498, y: -13.289498, z: -13.289498}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 183513913}
+  - {fileID: 974015886}
+  - {fileID: 1987026709}
+  - {fileID: 1745447931}
+  - {fileID: 479436110}
+  - {fileID: 1071713294}
   m_Father: {fileID: 7380691974171328062}
   m_RootOrder: 42
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -5469,7 +5971,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -8277342549414445272, guid: 98f2464f768b2874480a12d15a02491e, type: 3}
+  - {fileID: 2100000, guid: 76e4f2a8f0c3adb46944a16e20c9ec85, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6358,6 +6860,8 @@ GameObject:
   - component: {fileID: 7170077353024436287}
   - component: {fileID: 109760004733446127}
   - component: {fileID: 4419136720373634927}
+  - component: {fileID: 7170077353024436289}
+  - component: {fileID: 7170077353024436288}
   m_Layer: 0
   m_Name: Box001_013
   m_TagString: Untagged
@@ -8014,6 +8518,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects:
   - item: {fileID: 7054824236351966639}
@@ -8061,6 +8566,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects:
   - item: {fileID: 5255908154091536826}
@@ -8099,8 +8605,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
-  connects: []
+  connects:
+  - item: {fileID: 5255908154771093988}
+    point: {fileID: 183513913}
+    startCntPoint: {fileID: 974015886}
+  - item: {fileID: 7170077353024436288}
+    point: {fileID: 1987026709}
+    startCntPoint: {fileID: 1745447931}
+  - item: {fileID: 5255908155574806714}
+    point: {fileID: 479436110}
+    startCntPoint: {fileID: 1071713294}
   offset: {x: 0, y: 0, z: 0}
   zCoord: 0
   startPos: {x: 0, y: 0, z: 0}
@@ -8131,6 +8647,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects: []
   offset: {x: 0, y: 0, z: 0}
@@ -8163,6 +8680,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects:
   - item: {fileID: 7054824236351966639}
@@ -8180,6 +8698,12 @@ MonoBehaviour:
   - item: {fileID: 5255908155508825364}
     point: {fileID: 1481457093}
     startCntPoint: {fileID: 1929604214}
+  - item: {fileID: 5255908154263405225}
+    point: {fileID: 1927434722}
+    startCntPoint: {fileID: 987541592}
+  - item: {fileID: 7170077353024436288}
+    point: {fileID: 1731586158}
+    startCntPoint: {fileID: 649407193}
   offset: {x: 0, y: 0, z: 0}
   zCoord: 0
   startPos: {x: 0, y: 0, z: 0}
@@ -8210,6 +8734,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects: []
   offset: {x: 0, y: 0, z: 0}
@@ -8242,6 +8767,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects: []
   offset: {x: 0, y: 0, z: 0}
@@ -8274,6 +8800,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects: []
   offset: {x: 0, y: 0, z: 0}
@@ -8306,6 +8833,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects:
   - item: {fileID: 5255908154091536826}
@@ -8357,6 +8885,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects:
   - item: {fileID: 5255908154771093988}
@@ -8382,6 +8911,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects: []
   offset: {x: 0, y: 0, z: 0}
@@ -8414,6 +8944,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects:
   - item: {fileID: 5255908154771093988}
@@ -8449,6 +8980,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects: []
   offset: {x: 0, y: 0, z: 0}
@@ -8481,8 +9013,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
-  connects: []
+  connects:
+  - item: {fileID: 5255908154263405225}
+    point: {fileID: 1920438788}
+    startCntPoint: {fileID: 2065950951}
   offset: {x: 0, y: 0, z: 0}
   zCoord: 0
   startPos: {x: 0, y: 0, z: 0}
@@ -8526,6 +9062,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects:
   - item: {fileID: 5255908154771093988}
@@ -8551,6 +9088,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects: []
   offset: {x: 0, y: 0, z: 0}
@@ -8583,6 +9121,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects: []
   offset: {x: 0, y: 0, z: 0}
@@ -10060,7 +10599,9 @@ Transform:
   m_LocalPosition: {x: 2.4310918, y: 3.44, z: -2.27}
   m_LocalScale: {x: 10, y: 10, z: 10}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1920438788}
+  - {fileID: 2065950951}
   m_Father: {fileID: 7380691974171328062}
   m_RootOrder: 37
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -10216,6 +10757,10 @@ Transform:
   - {fileID: 2114960131}
   - {fileID: 1481457093}
   - {fileID: 1929604214}
+  - {fileID: 1927434722}
+  - {fileID: 987541592}
+  - {fileID: 1731586158}
+  - {fileID: 649407193}
   m_Father: {fileID: 7380691974171328062}
   m_RootOrder: 82
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -10533,6 +11078,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects:
   - item: {fileID: 5255908154091536826}
@@ -10568,6 +11114,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects:
   - item: {fileID: 7054824236351966639}
@@ -10593,6 +11140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 0
   connects:
   - item: {fileID: 7054824236351966639}
@@ -10628,6 +11176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 0
   connects:
   - item: {fileID: 7054824236351966639}
@@ -10676,6 +11225,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects:
   - item: {fileID: 7054824236351966639}
@@ -10714,6 +11264,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isConnect: 0
   draggable: 1
   connects:
   - item: {fileID: 7054824236351966624}
@@ -10830,10 +11381,53 @@ Transform:
   m_LocalPosition: {x: 2.4310918, y: 3.44, z: -0.39}
   m_LocalScale: {x: 10, y: 10, z: 10}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 900775892}
+  - {fileID: 1209013911}
+  - {fileID: 1906786725}
+  - {fileID: 1355565743}
   m_Father: {fileID: 7380691974171328062}
   m_RootOrder: 38
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7170077353024436288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3801921936811355304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90e8c11c629a99f49a4b16b6cbdd0f4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isConnect: 0
+  draggable: 1
+  connects:
+  - item: {fileID: 5255908154771093988}
+    point: {fileID: 900775892}
+    startCntPoint: {fileID: 1209013911}
+  - item: {fileID: 5255908154263405225}
+    point: {fileID: 1906786725}
+    startCntPoint: {fileID: 1355565743}
+  offset: {x: 0, y: 0, z: 0}
+  zCoord: 0
+  startPos: {x: 0, y: 0, z: 0}
+  startRot: {x: 0, y: 0, z: 0}
+  outline: {fileID: 0}
+--- !u!65 &7170077353024436289
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3801921936811355304}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 0.059406247, y: 0.013201431, z: 0.028133666}
+  m_Center: {x: 0.0059748576, y: -0.000000053318214, z: 0.004440583}
 --- !u!4 &7193048773204302379
 Transform:
   m_ObjectHideFlags: 0

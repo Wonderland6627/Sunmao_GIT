@@ -87,6 +87,7 @@ public class BracketSetDemo : MonoBehaviour
                 }
                 
                 SetCameraRootDirection(index * 90);
+                ZoomCamera(index);
                 SetObjectVisible(index % 2 == 0);
             });
             if (index == 0)
@@ -116,6 +117,7 @@ public class BracketSetDemo : MonoBehaviour
 
     public Transform cameraRoot;
     public List<Button> viewDirBtns;
+    public List<float> viewDirCameraXPosList;
     public List<SceneConfig> sceneConfigs;
 
     [Header("可视化设置")]
@@ -143,6 +145,7 @@ public class BracketSetDemo : MonoBehaviour
         {
             if (item.CheckConnectItem(dragItem, out SunmaoConnect connect))
             {
+                dragItem.SetConnect(true);
                 targetConnect = connect;
                 break;
             }
@@ -150,10 +153,26 @@ public class BracketSetDemo : MonoBehaviour
         if (targetConnect == null)
         {
             Debug.Log("未找到连接点");
+            dragItem.SetConnect(false);
             dragItem.BackToStart();
             return;
         }
         dragItem.ConnectItem(targetConnect);
+    }
+
+    public void CheckBracketSetComplete()
+    {
+        var items = FindObjectsOfType<SunmaoItem>();
+        int itemCount = items.Length;
+        int connectCount = 0;
+        foreach (SunmaoItem item in items)
+        {
+            if (item.IsConnect())
+            {
+                connectCount++;
+            }
+        }
+        Debug.Log("connectCount: " + connectCount + " itemCount: " + itemCount);
     }
 
     public void RotateCameraRoot(float angle)
@@ -165,8 +184,14 @@ public class BracketSetDemo : MonoBehaviour
     public void SetCameraRootDirection(float yRotation)
     {
         if (cameraRoot == null) return;
-        
         cameraRoot.DORotate(new Vector3(0, yRotation, 0), 0.5f).SetEase(Ease.OutQuad);
+    }
+
+    public void ZoomCamera(int index)
+    {
+        if (cameraRoot == null) return;
+        if (index < 0 || index >= viewDirCameraXPosList.Count) return;
+        cameraRoot.DOLocalMoveX(viewDirCameraXPosList[index], 0.5f).SetEase(Ease.OutQuad);
     }
 
     public void SetObjectVisible(bool visible)
@@ -174,7 +199,16 @@ public class BracketSetDemo : MonoBehaviour
         var list = GameObject.FindObjectOfType<VisibleContainer>().GetVisibleObjects();
         foreach (GameObject obj in list)
         {
-            obj.SetActive(visible);
+            var renderers = obj.GetComponentsInChildren<MeshRenderer>();
+            foreach (MeshRenderer renderer in renderers)
+            {
+                renderer.enabled = visible;
+            }
+            var colliders = obj.GetComponentsInChildren<Collider>();
+            foreach (Collider collider in colliders)
+            {
+                collider.enabled = visible;
+            }
         }
     }
 

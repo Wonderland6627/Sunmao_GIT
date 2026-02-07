@@ -15,6 +15,7 @@ public class SunmaoConnect
 [RequireComponent(typeof(BoxCollider))]
 public class SunmaoItem : MonoBehaviour
 {
+    public bool isConnect = false;
     public bool draggable = true;
 
     public List<SunmaoConnect> connects;
@@ -113,6 +114,11 @@ public class SunmaoItem : MonoBehaviour
         return false;
     }
 
+    public bool IsConnect()
+    {
+        return isConnect && draggable && gameObject.activeSelf;
+    }
+
     /// <summary>
     /// 高亮当前item
     /// </summary>
@@ -186,6 +192,7 @@ public class SunmaoItem : MonoBehaviour
            {
                transform.DOMove(startPos, 0.5f);
                transform.DORotate(startRot, 0.5f);
+               BracketSetDemo.Instance.CheckBracketSetComplete();
            });
     }
 
@@ -196,8 +203,13 @@ public class SunmaoItem : MonoBehaviour
         transform.DOMove(target.point.position, 0.5f)
            .OnComplete(() =>
            {
-            //    AudioSoundManager.Instance.Play("wood1", false, gameObject);
+                BracketSetDemo.Instance.CheckBracketSetComplete();
            });
+    }
+
+    public void SetConnect(bool connect)
+    {
+        isConnect = connect;
     }
 
     private void OnDrawGizmos()
