@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
@@ -185,6 +185,7 @@ public class BracketSetDemo : MonoBehaviour
 
     [Header("榫卯设置")]
     public List<SunmaoItem> items;
+    public Text progressText;
     
     // DOTween序列管理
     private Sequence sceneButtonAnimationSequence;
@@ -210,6 +211,18 @@ public class BracketSetDemo : MonoBehaviour
         dirRoot.SetActive(state == GameState.InGame);
         gameOverPanel.SetActive(state == GameState.GameOver);
         gameItem.SetActive(state == GameState.InGame);
+
+        // 进入游戏时，延迟一帧检查初始连接（确保所有SunmaoItem.Start()已执行）
+        if (state == GameState.InGame)
+        {
+            StartCoroutine(DelayedInitialConnectionCheck());
+        }
+    }
+
+    private IEnumerator DelayedInitialConnectionCheck()
+    {
+        yield return null;
+        CheckAllInitialConnections();
     }
 
     public void CheckBracketSet(SunmaoItem dragItem)
@@ -218,36 +231,75 @@ public class BracketSetDemo : MonoBehaviour
         SunmaoConnect targetConnect = null; //给dragItem找到的榫卯连接点
         foreach (SunmaoItem item in items)
         {
-            if (item.CheckConnectItem(dragItem, out SunmaoConnect connect))
+            if (item == dragItem) continue;
+            var list = item.CheckConnectItem(dragItem);
+            if (list != null && list.Count > 0)
             {
-                dragItem.SetConnect(true);
-                targetConnect = connect;
+                targetConnect = list[0];
                 break;
             }
         }
         if (targetConnect == null)
         {
-            Debug.Log("未找到连接点");
-            dragItem.SetConnect(false);
+            Debug.Log("No connection point found");
             dragItem.BackToStart();
             return;
         }
         dragItem.ConnectItem(targetConnect);
     }
 
+    /// <summary>
+    /// 检查所有榫卯的初始连接关系并更新进度
+    /// </summary>
+    public void CheckAllInitialConnections()
+    {
+        // 直接调用完成检查（内部会根据位置重新评估所有连接）
+        CheckBracketSetComplete();
+        Debug.Log("Initial connection check completed");
+    }
+
+    /// <summary>
+    /// 根据位置重新评估所有连接关系，更新进度，检查是否全部完成
+    /// </summary>
     public void CheckBracketSetComplete()
     {
-        var items = FindObjectsOfType<SunmaoItem>();
-        int itemCount = items.Length;
-        int connectCount = 0;
-        foreach (SunmaoItem item in items)
+        if (gameState != GameState.InGame) return;
+
+        // 根据实际位置重新评估所有连接关系
+        SunmaoItem[] allItems = FindObjectsOfType<SunmaoItem>();
+        foreach (SunmaoItem item in allItems)
         {
-            if (item.IsConnect())
-            {
-                connectCount++;
-            }
+            item.CheckInitialConnections();
         }
-        Debug.Log("connectCount: " + connectCount + " itemCount: " + itemCount);
+
+        // 统计完成进度
+        int totalCount = 0;
+        int connectedCount = 0;
+        foreach (SunmaoItem item in allItems)
+        {
+            if (item.connects == null || item.connects.Count == 0) continue;
+            totalCount++;
+            if (item.IsAllConnected())
+                connectedCount++;
+        }
+
+        UpdateProgressDisplay(connectedCount, totalCount);
+        Debug.Log($"Bracket set progress: {connectedCount}/{totalCount}");
+
+        if (connectedCount >= totalCount && totalCount > 0)
+        {
+            Debug.Log("All bracket set connections complete!");
+            SetGameState(GameState.GameOver);
+        }
+    }
+
+    /// <summary>
+    /// 更新进度显示
+    /// </summary>
+    private void UpdateProgressDisplay(int connectedCount, int totalCount)
+    {
+        if (progressText == null) return;
+        progressText.text = $"{connectedCount}/{totalCount}";
     }
 
     public void RotateCameraRoot(float angle)

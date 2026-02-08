@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using MasterCraftsman;
@@ -15,10 +15,11 @@ public class SunmaoConnect
 [RequireComponent(typeof(BoxCollider))]
 public class SunmaoItem : MonoBehaviour
 {
-    public bool isConnect = false;
     public bool draggable = true;
 
     public List<SunmaoConnect> connects;
+
+    public List<SunmaoItem> runtimeConnects;
     
     [SerializeField]
     private Vector3 offset;
@@ -44,6 +45,8 @@ public class SunmaoItem : MonoBehaviour
         outline.OutlineMode = Outline.Mode.OutlineAll;
         outline.OutlineWidth = 6f;
         outline.enabled = false;
+
+        runtimeConnects = new List<SunmaoItem>();
     }
     
     void OnMouseDown()
@@ -96,27 +99,38 @@ public class SunmaoItem : MonoBehaviour
         return worldPos;
     }
 
-    public bool CheckConnectItem(SunmaoItem item, out SunmaoConnect connect)
+    /// <summary>
+    /// 检查指定item是否可以连接到当前item（纯检查，不修改runtimeConnects）
+    /// </summary>
+    public List<SunmaoConnect> CheckConnectItem(SunmaoItem item)
     {
-        connect = null;
+        if (item == this) return new List<SunmaoConnect>();
+
+        var connectList = new List<SunmaoConnect>();
         for (int i = 0; i < connects.Count; i++)
         {
+            if (connects[i].item != item) continue;
+
             float distance = Vector3.Distance(item.transform.position, connects[i].point.position);
-            if (connects[i].item == item && distance < 0.3f)
+            if (distance < 0.3f)
             {
-                Debug.Log($"{item.name} 可以连接到 {name}, 连接节点: [{i}]");
-                connect = connects[i];
-                return true;
+                Debug.Log($"{item.name} can connect to {name}, node: [{i}]");
+                connectList.Add(connects[i]);
             }
         }
 
-        Debug.Log($"{item.name} 不可以连接到 {name}");
-        return false;
-    }
+        if (connectList.Count == 0)
+        {
+            return connectList;
+        }
 
-    public bool IsConnect()
-    {
-        return isConnect && draggable && gameObject.activeSelf;
+        connectList.Sort((a, b) => {
+            float distanceA = Vector3.Distance(item.transform.position, a.point.position);
+            float distanceB = Vector3.Distance(item.transform.position, b.point.position);
+            return distanceA.CompareTo(distanceB);
+        });
+
+        return connectList;
     }
 
     /// <summary>
@@ -196,6 +210,47 @@ public class SunmaoItem : MonoBehaviour
            });
     }
 
+    /// <summary>
+    /// 启动时根据位置检查初始连接关系
+    /// </summary>
+    public void CheckInitialConnections()
+    {
+        if (connects == null || connects.Count == 0) return;
+        if (runtimeConnects == null) runtimeConnects = new List<SunmaoItem>();
+
+        runtimeConnects.Clear();
+        for (int i = 0; i < connects.Count; i++)
+        {
+            if (connects[i].item == null || connects[i].point == null) continue;
+
+            float distance = Vector3.Distance(connects[i].item.transform.position, connects[i].point.position);
+            if (distance < 0.3f)
+            {
+                if (!runtimeConnects.Contains(connects[i].item))
+                {
+                    runtimeConnects.Add(connects[i].item);
+                    Debug.Log($"Initial connection detected: {name} <-> {connects[i].item.name}");
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// 检查当前item是否所有配置的连接都已建立
+    /// </summary>
+    public bool IsAllConnected()
+    {
+        if (connects == null || connects.Count == 0) return true;
+
+        for (int i = 0; i < connects.Count; i++)
+        {
+            if (connects[i].item == null) continue;
+            if (!runtimeConnects.Contains(connects[i].item))
+                return false;
+        }
+        return true;
+    }
+
     public void ConnectItem(SunmaoConnect target)
     {
         transform.position = target.startCntPoint.position;
@@ -203,13 +258,9 @@ public class SunmaoItem : MonoBehaviour
         transform.DOMove(target.point.position, 0.5f)
            .OnComplete(() =>
            {
+                // 动画结束后由CheckBracketSetComplete根据位置重新评估所有连接
                 BracketSetDemo.Instance.CheckBracketSetComplete();
            });
-    }
-
-    public void SetConnect(bool connect)
-    {
-        isConnect = connect;
     }
 
     private void OnDrawGizmos()
