@@ -12,6 +12,13 @@ public class SceneConfig
     public Image btnImage; // 按钮下的图片组件
 }
 
+public enum GameState
+{
+    Menu = 0,
+    InGame = 1,
+    GameOver = 2,
+}
+
 public class BracketSetDemo : MonoBehaviour
 {
     // 单例实例
@@ -67,6 +74,8 @@ public class BracketSetDemo : MonoBehaviour
 
     void Start()
     {
+        SetGameState(GameState.Menu);
+
         HideAllViewDirButtonImages();
         for (int i = 0; i < viewDirBtns.Count; i++)
         {
@@ -113,12 +122,26 @@ public class BracketSetDemo : MonoBehaviour
             });
         }
         PlayCurrentSceneButtonAnimation();
+
+        if (backBtns != null && backBtns.Count > 0)
+        {
+            for (int i = 0; i < backBtns.Count; i++)
+            {
+                int index = i;
+                backBtns[i].onClick.AddListener(() =>
+                {
+                    Application.Quit();
+                });
+            }
+        }
     }
 
     public Transform cameraRoot;
     public List<Button> viewDirBtns;
     public List<float> viewDirCameraXPosList;
     public List<SceneConfig> sceneConfigs;
+
+    public List<Button> backBtns;
 
     [Header("可视化设置")]
     public Color connectionLineColor = Color.green;
@@ -136,7 +159,32 @@ public class BracketSetDemo : MonoBehaviour
     // DOTween序列管理
     private Sequence sceneButtonAnimationSequence;
     private Sequence viewDirButtonAnimationSequence;
-    
+
+    [Header("游戏状态")]
+    public GameState gameState = GameState.Menu;
+    public GameObject menuPanel;
+    public GameObject dirRoot;
+    public GameObject gameOverPanel;
+
+    public List<GameObject> gameItems = new List<GameObject>();
+
+    public void SetGameState(int state)
+    {
+        SetGameState((GameState)state);
+    }
+
+    public void SetGameState(GameState state)
+    {
+        gameState = state;
+        menuPanel.SetActive(state == GameState.Menu);
+        dirRoot.SetActive(state == GameState.InGame);
+        gameOverPanel.SetActive(state == GameState.GameOver);
+        foreach (GameObject item in gameItems)
+        {
+            item.SetActive(state == GameState.InGame);
+        }
+    }
+
     public void CheckBracketSet(SunmaoItem dragItem)
     {
         SunmaoItem[] items = FindObjectsOfType<SunmaoItem>();
