@@ -112,7 +112,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -225.00003}
+  m_AnchoredPosition: {x: 0, y: -225}
   m_SizeDelta: {x: 0, y: -450}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &348977459454806438
@@ -256,12 +256,12 @@ MonoBehaviour:
   draggingItemHighlightColor: {r: 0, g: 0, b: 1, a: 1}
   connectableItemHighlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   items: []
+  progressText: {fileID: 0}
   gameState: 0
   menuPanel: {fileID: 1296572327122442473}
   dirRoot: {fileID: 5309255880089658976}
   gameOverPanel: {fileID: 2136737012476952745}
-  gameItems:
-  - {fileID: 0}
+  gameItem: {fileID: 0}
 --- !u!82 &5309255879597743151
 AudioSource:
   m_ObjectHideFlags: 0

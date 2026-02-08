@@ -9848,11 +9848,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 348977459454806437, guid: 2577741498eff854986e549dca186e9a,
-        type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -225
-      objectReference: {fileID: 0}
     - target: {fileID: 348977459499673108, guid: 2577741498eff854986e549dca186e9a,
         type: 3}
       propertyPath: m_Name
@@ -9912,11 +9907,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 348977459499673111, guid: 2577741498eff854986e549dca186e9a,
-        type: 3}
-      propertyPath: gameItems.Array.data[0]
-      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2577741498eff854986e549dca186e9a, type: 3}
