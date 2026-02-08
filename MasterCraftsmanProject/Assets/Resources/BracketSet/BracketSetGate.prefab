@@ -247,6 +247,7 @@ MonoBehaviour:
     btnImage: {fileID: 4469318926439747909}
   backBtns:
   - {fileID: 4772062909966337592}
+  restartBtns:
   - {fileID: 5647268286844775077}
   connectionLineColor: {r: 0, g: 1, b: 0, a: 1}
   directionArrowColor: {r: 1, g: 0, b: 0, a: 1}
@@ -3264,7 +3265,7 @@ GameObject:
   - component: {fileID: 2990022438151126906}
   - component: {fileID: 5647268286844775077}
   m_Layer: 5
-  m_Name: BackBtn
+  m_Name: RestartBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

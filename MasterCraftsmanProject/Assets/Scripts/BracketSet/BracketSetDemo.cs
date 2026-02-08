@@ -74,6 +74,11 @@ public class BracketSetDemo : MonoBehaviour
 
     void Start()
     {
+        gameItem = GameObject.Find("GameItem");
+        if (gameItem == null)
+        {
+            Debug.LogError("GameItem not found");
+        }
         SetGameState(GameState.Menu);
 
         HideAllViewDirButtonImages();
@@ -134,6 +139,29 @@ public class BracketSetDemo : MonoBehaviour
                 });
             }
         }
+
+        if (restartBtns != null && restartBtns.Count > 0)
+        {
+            for (int i = 0; i < restartBtns.Count; i++)
+            {
+                int index = i;
+                restartBtns[i].onClick.AddListener(() =>
+                {
+                    UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+                    Invoke("RestartGame", 0.1f);
+                });
+            }
+        }
+    }
+
+    public void RestartGame()
+    {
+        gameItem = GameObject.Find("GameItem");
+        if (gameItem == null)
+        {
+            Debug.LogError("GameItem not found");
+        }
+        SetGameState(GameState.Menu);
     }
 
     public Transform cameraRoot;
@@ -142,6 +170,8 @@ public class BracketSetDemo : MonoBehaviour
     public List<SceneConfig> sceneConfigs;
 
     public List<Button> backBtns;
+
+    public List<Button> restartBtns;
 
     [Header("可视化设置")]
     public Color connectionLineColor = Color.green;
@@ -166,7 +196,7 @@ public class BracketSetDemo : MonoBehaviour
     public GameObject dirRoot;
     public GameObject gameOverPanel;
 
-    public List<GameObject> gameItems = new List<GameObject>();
+    public GameObject gameItem;
 
     public void SetGameState(int state)
     {
@@ -179,10 +209,7 @@ public class BracketSetDemo : MonoBehaviour
         menuPanel.SetActive(state == GameState.Menu);
         dirRoot.SetActive(state == GameState.InGame);
         gameOverPanel.SetActive(state == GameState.GameOver);
-        foreach (GameObject item in gameItems)
-        {
-            item.SetActive(state == GameState.InGame);
-        }
+        gameItem.SetActive(state == GameState.InGame);
     }
 
     public void CheckBracketSet(SunmaoItem dragItem)
