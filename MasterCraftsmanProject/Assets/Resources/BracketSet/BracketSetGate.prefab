@@ -247,6 +247,7 @@ MonoBehaviour:
     btnImage: {fileID: 4469318926439747909}
   backBtns:
   - {fileID: 4772062909966337592}
+  - {fileID: 971000847988380476}
   restartBtns:
   - {fileID: 5647268286844775077}
   connectionLineColor: {r: 0, g: 1, b: 0, a: 1}
@@ -1865,8 +1866,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -143, y: 82}
-  m_SizeDelta: {x: 141.263, y: 58.957}
+  m_AnchoredPosition: {x: -185, y: 82}
+  m_SizeDelta: {x: 180.474, y: 52.832}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3721750305592969676
 CanvasRenderer:
@@ -1896,7 +1897,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 15ae950799af2b2488b5a3ebaad507e5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a2de964cf3b3ce449ab4ee7b4c94c61f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2166,7 +2167,7 @@ GameObject:
   - component: {fileID: 6043505941030361850}
   - component: {fileID: 971000847988380476}
   m_Layer: 5
-  m_Name: NextBtn
+  m_Name: BackBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
