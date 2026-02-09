@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
@@ -135,6 +135,7 @@ public class BracketSetDemo : MonoBehaviour
                 int index = i;
                 backBtns[i].onClick.AddListener(() =>
                 {
+                    Log2Console("Back");
                     Application.Quit();
                 });
             }
@@ -147,6 +148,7 @@ public class BracketSetDemo : MonoBehaviour
                 int index = i;
                 restartBtns[i].onClick.AddListener(() =>
                 {
+                    Log2Console("Restart");
                     UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
                     Invoke("RestartGame", 0.1f);
                 });
@@ -162,6 +164,11 @@ public class BracketSetDemo : MonoBehaviour
             Debug.LogError("GameItem not found");
         }
         SetGameState(GameState.Menu);
+    }
+
+    public void Log2Console(string message)
+    {
+        Debug.Log($"[UnityLog]-{message}");
     }
 
     public Transform cameraRoot;
