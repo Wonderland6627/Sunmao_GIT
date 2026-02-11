@@ -202,6 +202,7 @@ public class BracketSetDemo : MonoBehaviour
     public GameState gameState = GameState.Menu;
     public GameObject menuPanel;
     public GameObject dirRoot;
+    public GameObject restartBtn;
     public GameObject gameOverPanel;
 
     public GameObject gameItem;
@@ -216,8 +217,9 @@ public class BracketSetDemo : MonoBehaviour
         gameState = state;
         menuPanel.SetActive(state == GameState.Menu);
         dirRoot.SetActive(state == GameState.InGame);
-        gameOverPanel.SetActive(state == GameState.GameOver);
         gameItem.SetActive(state == GameState.InGame);
+        restartBtn.SetActive(state == GameState.InGame);
+        gameOverPanel.SetActive(state == GameState.GameOver);
 
         // 进入游戏时，延迟一帧检查初始连接（确保所有SunmaoItem.Start()已执行）
         if (state == GameState.InGame)
